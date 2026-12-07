@@ -96,4 +96,4 @@ Všetky platby prebiehajú cez licencovanú bankovú platobnú bránu **Stripe**
 - **Web:** [https://seo.vorkei.com](https://seo.vorkei.com)
 - **E-mail podpory:** `info@vorkei.com`
 - **Prevádzkovateľ:** Eab-EU s.r.o., Kukučínova 22, 974 01 Banská Bystrica, Slovensko
-- **GitHub repozitár:** [https://github.com/erikbabcan-commits/metaseopro](https://github.com/erikbabcan-commits/metaseopro)
+- **GitHub repozitár:** [https://github.com/youh4ck3dme/metaseopro](https://github.com/youh4ck3dme/metaseopro)
