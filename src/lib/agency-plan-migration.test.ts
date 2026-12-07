@@ -26,14 +26,20 @@ describe("Agency-plan authorization migration", () => {
   });
 
   it("restricts the result to the authenticated caller's own UUID and fails closed", () => {
-    expect(migration).toMatch(/COALESCE\s*\(\s*_user_id\s*=\s*\(SELECT\s+auth\.uid\(\)\)\s*,\s*false\s*\)/i);
+    expect(migration).toMatch(
+      /COALESCE\s*\(\s*_user_id\s*=\s*\(SELECT\s+auth\.uid\(\)\)\s*,\s*false\s*\)/i,
+    );
     expect(migration).toMatch(/SET\s+search_path\s*=\s*''/i);
     expect(migration).toMatch(/FROM\s+public\.subscriptions/i);
     expect(migration).toMatch(/pg_catalog\.now\(\)/i);
   });
 
   it("removes anonymous and PUBLIC execution while retaining authenticated access", () => {
-    expect(migration).toMatch(/REVOKE\s+EXECUTE\s+ON\s+FUNCTION\s+public\.has_agency_plan\(uuid\)\s+FROM\s+PUBLIC\s*,\s*anon/i);
-    expect(migration).toMatch(/GRANT\s+EXECUTE\s+ON\s+FUNCTION\s+public\.has_agency_plan\(uuid\)\s+TO\s+authenticated/i);
+    expect(migration).toMatch(
+      /REVOKE\s+EXECUTE\s+ON\s+FUNCTION\s+public\.has_agency_plan\(uuid\)\s+FROM\s+PUBLIC\s*,\s*anon/i,
+    );
+    expect(migration).toMatch(
+      /GRANT\s+EXECUTE\s+ON\s+FUNCTION\s+public\.has_agency_plan\(uuid\)\s+TO\s+authenticated/i,
+    );
   });
 });
