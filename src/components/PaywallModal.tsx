@@ -19,7 +19,7 @@ import {
   isValidICO,
   normalizeICDPH,
   AUDIT_PASS_CHECKOUT_URL,
-  PRO_DIRECT_CHECKOUT_URL,
+  PLANS,
 } from "@/lib/slovak-billing";
 import { checkoutPlanLabel } from "@/lib/billing-ui";
 
@@ -117,8 +117,8 @@ export function PaywallModal({
               {selectedPlan === "audit_pass"
                 ? "B2B Fast-Track Audit Pass (99 € jednorazovo)"
                 : selectedPlan === "agency"
-                  ? "SEO4WEB Agency (290 € / rok)"
-                  : "SEO4WEB Pro (29 € / mesiac)"}
+                  ? checkoutPlanLabel("agency")
+                  : checkoutPlanLabel("pro")}
             </span>
           </div>
           <DialogTitle className="text-xl font-bold tracking-tight">{title}</DialogTitle>
@@ -138,7 +138,7 @@ export function PaywallModal({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Pro <span className="text-[10px] opacity-75">(29 €)</span>
+            Pro <span className="text-[10px] opacity-75">({PLANS.pro.priceMonthly} € / mes.)</span>
           </button>
           <button
             type="button"
@@ -149,7 +149,7 @@ export function PaywallModal({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Agency <span className="text-[10px] opacity-75">(290 €)</span>
+            Agency <span className="text-[10px] opacity-75">({PLANS.agency.priceMonthly} € / mes.)</span>
           </button>
           <button
             type="button"
@@ -335,25 +335,12 @@ export function PaywallModal({
                     <Zap className="size-4" />
                     <span>
                       {isAgency
-                        ? "Aktivovať Agency (290 € / rok)"
-                        : "Aktivovať Pro (29 € / mesiac)"}
+                        ? `Aktivovať ${checkoutPlanLabel("agency")}`
+                        : `Aktivovať ${checkoutPlanLabel("pro")}`}
                     </span>
                   </>
                 )}
               </Button>
-              {selectedPlan === "pro" && (
-                <div className="text-center pt-0.5">
-                  <a
-                    href={PRO_DIRECT_CHECKOUT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] text-muted-foreground hover:text-primary transition-colors underline inline-flex items-center gap-1"
-                  >
-                    <span>Alebo zaplatiť priamo cez Stripe odkaz (29 €)</span>
-                    <ExternalLink className="size-3" />
-                  </a>
-                </div>
-              )}
             </>
           )}
 
