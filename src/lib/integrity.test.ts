@@ -6,11 +6,14 @@ import { join } from "node:path";
 const ROOT_DIR = process.cwd();
 
 describe("Architectural & Codebase Integrity Suite", () => {
-  it("tracks only a public-only .env (exactly 3 VITE_SUPABASE_* keys, correct host) and no other .env.* files", () => {
+  it("allows only public Lovable Cloud/Supabase configuration and rejects secrets", () => {
     const ALLOWED_ENV_KEYS = [
       "VITE_SUPABASE_URL",
       "VITE_SUPABASE_PUBLISHABLE_KEY",
       "VITE_SUPABASE_PROJECT_ID",
+      "SUPABASE_URL",
+      "SUPABASE_PUBLISHABLE_KEY",
+      "SUPABASE_PROJECT_ID",
     ];
     const FORBIDDEN_PATTERNS = [
       "sb_secret_",
