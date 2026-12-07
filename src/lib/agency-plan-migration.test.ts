@@ -15,11 +15,14 @@ describe("Agency-plan authorization migration", () => {
   ) as { entries: Array<{ idx: number; tag: string; when: number }> };
 
   it("is recorded in the Drizzle migration journal with the deployed migration timestamp", () => {
-    expect(journal.entries).toContainEqual({
-      idx: 4,
-      tag: "0004_has_agency_plan_self_only",
-      when: 1796613563862,
-    });
+    expect(
+      journal.entries.some(
+        (entry) =>
+          entry.idx === 4 &&
+          entry.tag === "0004_has_agency_plan_self_only" &&
+          entry.when === 1796613563862,
+      ),
+    ).toBe(true);
   });
 
   it("restricts the result to the authenticated caller's own UUID and fails closed", () => {
