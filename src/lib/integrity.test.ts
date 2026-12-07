@@ -81,7 +81,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const key of ["VITE_SUPABASE_URL", "SUPABASE_URL"]) {
         const urlLine = content.split("\n").find((line) => line.startsWith(`${key}=`));
         if (!urlLine) continue;
-        const raw = urlLine.slice(key.length + 1).replace(/^[\"']|[\"']$/g, "");
+        const raw = urlLine.slice(key.length + 1).trim().replace(/^["']|["']$/g, "");
         const parsed = new URL(raw);
         const hostname = parsed.hostname.toLowerCase();
         const allowedHost =
@@ -214,7 +214,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const match of tableMatches) {
         const tableName = match[1];
         const rlsRegex = new RegExp(
-          `ALTER\\s+TABLE\\s+(?:public\.)?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
+          `ALTER\\s+TABLE\\s+(?:public[.])?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
           "i",
         );
         expect(
