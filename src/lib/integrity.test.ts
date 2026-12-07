@@ -53,10 +53,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
         .filter((l) => l && !l.startsWith("#"))
         .map((l) => l.split("=")[0] ?? "");
       for (const key of keys) {
-        expect(
-          ALLOWED_ENV_KEYS,
-          `.env contains a non-allowlisted key: ${key}`,
-        ).toContain(key);
+        expect(ALLOWED_ENV_KEYS, `.env contains a non-allowlisted key: ${key}`).toContain(key);
       }
       for (const pattern of FORBIDDEN_PATTERNS) {
         expect(content.toLowerCase(), `.env must never contain: ${pattern}`).not.toContain(
@@ -72,9 +69,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const match of jwtTokens) {
         let payload: { role?: unknown };
         try {
-          payload = JSON.parse(
-            Buffer.from(match[0].split(".")[1]!, "base64url").toString("utf-8"),
-          );
+          payload = JSON.parse(Buffer.from(match[0].split(".")[1]!, "base64url").toString("utf-8"));
         } catch {
           throw new Error("Malformed JWT-like token is forbidden in .env");
         }
@@ -94,11 +89,17 @@ describe("Architectural & Codebase Integrity Suite", () => {
           (/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+lovable\.cloud$/.test(hostname) &&
             hostname !== "lovable.cloud");
         expect(parsed.protocol, `${key} must use HTTPS`).toBe("https:");
-        expect(parsed.username || parsed.password, `${key} must not contain credentials`).toBeFalsy();
+        expect(
+          parsed.username || parsed.password,
+          `${key} must not contain credentials`,
+        ).toBeFalsy();
         expect(parsed.port, `${key} must not use a custom port`).toBe("");
         expect(parsed.pathname, `${key} must point to the service origin`).toBe("/");
         expect(parsed.search || parsed.hash, `${key} must not contain query/hash data`).toBeFalsy();
-        expect(allowedHost, `${key} must use the configured Supabase or Lovable Cloud host`).toBe(true);
+        expect(
+          allowedHost,
+          `${key} must use the configured Supabase or Lovable Cloud host`,
+        ).toBe(true);
       }
     }
   });
