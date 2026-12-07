@@ -1,8 +1,22 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { resolveBillingOrigin, resolveBillingReturnUrl } from "./billing-redirect.server";
 
 describe("billing redirect boundary", () => {
   const origin = "https://seo4web.lovable.app";
+  let originalSiteUrl: string | undefined;
+
+  beforeEach(() => {
+    originalSiteUrl = process.env.SITE_URL;
+    delete process.env.SITE_URL;
+  });
+
+  afterEach(() => {
+    if (originalSiteUrl === undefined) {
+      delete process.env.SITE_URL;
+    } else {
+      process.env.SITE_URL = originalSiteUrl;
+    }
+  });
   it("uses the requested canonical default and a server-owned portal path", () => {
     expect(resolveBillingOrigin(undefined, "production")).toBe(origin);
     expect(resolveBillingReturnUrl(undefined, "/settings/agency?tab=billing", origin)).toBe(

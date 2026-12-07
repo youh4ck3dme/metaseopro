@@ -105,14 +105,15 @@ export function configuredPriceIds(): ConfiguredPriceIds {
 
 function validatePrice(item: Stripe.SubscriptionItem, plan: PaidPlan, livemode: boolean) {
   const price = item.price;
+  // Keep explicitly grandfathered legacy price shapes readable for existing subscriptions.
+  // New checkout creation is stricter and only sells the canonical monthly PLANS price.
   const isAmountValid =
     price.unit_amount === PLANS[plan].priceMonthly * 100 ||
-    (plan === "pro" && (price.unit_amount === 2900 || price.unit_amount === 3900)) ||
-    (plan === "agency" && (price.unit_amount === 29000 || price.unit_amount === 8900));
+    (plan === "pro" && price.unit_amount === 2900) ||
+    (plan === "agency" && price.unit_amount === 29000);
   const isIntervalValid =
-    plan === "pro"
-      ? price.recurring?.interval === "month"
-      : price.recurring?.interval === "month" || price.recurring?.interval === "year";
+    price.recurring?.interval === "month" ||
+    (plan === "agency" && price.unit_amount === 29000 && price.recurring?.interval === "year");
 
   if (
     item.quantity !== 1 ||

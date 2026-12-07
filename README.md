@@ -61,9 +61,9 @@ Všetky platby prebiehajú cez licencovanú bankovú platobnú bránu **Stripe**
 | Balík                         | Cena                        | Kľúčové funkcie                                                                                                                               | Odkaz na aktiváciu                                                                     |
 | ----------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | **B2B Fast-Track Audit Pass** | **99,00 €** _(jednorazovo)_ | **Najpredávanejší štart:** Kompletný audit webu, nájdenie kanibalizácie a prepadov + optimalizácia TOP 5 kategórií + **1 mesiac Pro v cene**. | 👉 **[Objednať Audit Pass (99 €)](https://buy.stripe.com/00w5kE2y3eul8dWaaW6Vq02)**    |
-| **Pro Mesačné predplatné**    | **29,00 €** / mesiac        | Neobmedzené audity, Content Decay Radar, AI generovanie článkov, analýza konkurencie, prioritná podpora.                                      | 👉 **[Aktivovať Pro plán (29 €/mes)](https://buy.stripe.com/3cI7sM0pV1Hz2TC4QC6Vq01)** |
+| **Pro Mesačné predplatné**    | **39,00 €** / mesiac        | Neobmedzené audity, Content Decay Radar, AI generovanie článkov, analýza konkurencie, prioritná podpora.                                      | Aktivácia cez bezpečný serverový Stripe Checkout |
 | **Starter**                   | **12,00 €** / mesiac        | Základný monitoring 1 projektu, 30-dňový content plán, limitovaný audit.                                                                      | Dostupné v aplikácii                                                                   |
-| **Agency Ročný Pass**         | **290,00 €** / rok          | Neobmedzené agentúrne klientske reporty, plný Whitelabel branding, neobmedzené weby, export do PDF.                                           | Dostupné v dashboarde                                                                  |
+| **Agency Mesačné predplatné** | **89,00 €** / mesiac        | Neobmedzené agentúrne klientske reporty, plný Whitelabel branding, neobmedzené weby, export do PDF.                                           | Aktivácia cez bezpečný serverový Stripe Checkout |
 
 > 🧾 **Fakturačné údaje a B2B podpora:**  
 > Predajca: **Eab-EU s.r.o.**, Banská Bystrica, Slovensko.  
@@ -75,7 +75,7 @@ Všetky platby prebiehajú cez licencovanú bankovú platobnú bránu **Stripe**
 
 | Funkcia                            | Tradičné SEO nástroje (Ahrefs/Semrush)     | Looker Studio šablóny                | SEO4WEB                                           |
 | ---------------------------------- | ------------------------------------------ | ------------------------------------ | ------------------------------------------------- |
-| **Mesačná cena**                   | 120 € – 300 € / mesiac                     | 0 € (vyžaduje drahé konektory)       | **Od 29 € / mesiac**                              |
+| **Mesačná cena**                   | 120 € – 300 € / mesiac                     | 0 € (vyžaduje drahé konektory)       | **Od 39 € / mesiac**                              |
 | **Slovenčina a lokálny kontext**   | ❌ Slabá podpora skloňovania               | ❌ Iba surové grafy bez kontextu     | **✅ 100% prirodzená slovenčina & čeština**       |
 | **Automatická oprava obsahu**      | ❌ Iba zoznam chýb, text musíš napísať sám | ❌ Žiadna                            | **✅ AI vygeneruje hotový optimalizovaný článok** |
 | **Klientske reporty za 60 sekúnd** | ⚠️ Zložité, nepružné PDF výstupy           | ⚠️ Často sa lámu pri zmene API       | **✅ Whitelabel mobilný report (100dvh) + PDF**   |
@@ -96,4 +96,4 @@ Všetky platby prebiehajú cez licencovanú bankovú platobnú bránu **Stripe**
 - **Web:** [https://seo.vorkei.com](https://seo.vorkei.com)
 - **E-mail podpory:** `info@vorkei.com`
 - **Prevádzkovateľ:** Eab-EU s.r.o., Kukučínova 22, 974 01 Banská Bystrica, Slovensko
-- **GitHub repozitár:** [https://github.com/erikbabcan-commits/metaseopro](https://github.com/erikbabcan-commits/metaseopro)
+- **GitHub repozitár:** [https://github.com/youh4ck3dme/metaseopro](https://github.com/youh4ck3dme/metaseopro)

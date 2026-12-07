@@ -158,14 +158,11 @@ async function lineItems(
     billingError("PRICE_INVALID", "Nakonfigurované Price ID má neplatný formát.");
   const price = await stripe.prices.retrieve(priceId, { expand: ["product"] });
   const product = price.product;
-  const isAmountValid =
-    price.unit_amount === config.priceMonthly * 100 ||
-    (input.plan === "pro" && (price.unit_amount === 2900 || price.unit_amount === 3900)) ||
-    (input.plan === "agency" && (price.unit_amount === 29000 || price.unit_amount === 8900));
-  const isIntervalValid =
-    input.plan === "pro"
-      ? price.recurring?.interval === "month"
-      : price.recurring?.interval === "month" || price.recurring?.interval === "year";
+  // New checkouts must use the single canonical VAT-inclusive monthly price.
+  // Legacy price IDs may remain readable by webhook reconciliation for existing subscribers,
+  // but must never be sold again through this endpoint.
+  const isAmountValid = price.unit_amount === config.priceMonthly * 100;
+  const isIntervalValid = price.recurring?.interval === "month";
 
   if (
     !price.active ||

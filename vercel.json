@@ -12,5 +12,7 @@
       "source": "/api/public/sitemap.xml",
       "destination": "/api/public/sitemap"
     }
-  ]
+  ],
+  "installCommand": "bun install --frozen-lockfile",
+  "bunVersion": "1.x"
 }

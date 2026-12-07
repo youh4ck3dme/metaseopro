@@ -6,11 +6,14 @@ import { join } from "node:path";
 const ROOT_DIR = process.cwd();
 
 describe("Architectural & Codebase Integrity Suite", () => {
-  it("tracks only a public-only .env (exactly 3 VITE_SUPABASE_* keys, correct host) and no other .env.* files", () => {
+  it("allows only public Lovable Cloud/Supabase configuration and rejects secrets", () => {
     const ALLOWED_ENV_KEYS = [
       "VITE_SUPABASE_URL",
       "VITE_SUPABASE_PUBLISHABLE_KEY",
       "VITE_SUPABASE_PROJECT_ID",
+      "SUPABASE_URL",
+      "SUPABASE_PUBLISHABLE_KEY",
+      "SUPABASE_PROJECT_ID",
     ];
     const FORBIDDEN_PATTERNS = [
       "sb_secret_",
@@ -50,27 +53,55 @@ describe("Architectural & Codebase Integrity Suite", () => {
         .filter((l) => l && !l.startsWith("#"))
         .map((l) => l.split("=")[0] ?? "");
       for (const key of keys) {
-        expect(
-          ALLOWED_ENV_KEYS,
-          `.env may contain only public VITE_SUPABASE_* keys, found: ${key}`,
-        ).toContain(key);
+        expect(ALLOWED_ENV_KEYS, `.env contains a non-allowlisted key: ${key}`).toContain(key);
       }
       for (const pattern of FORBIDDEN_PATTERNS) {
-        expect(content, `.env must never contain: ${pattern}`).not.toContain(pattern);
-      }
-      const jwt = content.match(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/);
-      if (jwt) {
-        const payload = JSON.parse(
-          Buffer.from(jwt[0].split(".")[1]!, "base64url").toString("utf-8"),
-        );
-        expect(payload.role, "JWT with service_role role is forbidden in .env").not.toBe(
-          "service_role",
+        expect(content.toLowerCase(), `.env must never contain: ${pattern}`).not.toContain(
+          pattern.toLowerCase(),
         );
       }
-      const urlLine = content.split("\n").find((l) => l.startsWith("VITE_SUPABASE_URL="));
-      if (urlLine) {
-        const raw = urlLine.slice("VITE_SUPABASE_URL=".length).replace(/^["']|["']$/g, "");
-        expect(new URL(raw).hostname).toBe("pwftbssvdbjoblmhdeax.supabase.co");
+      // Reject private provider credentials even if accidentally placed under an allowed key.
+      expect(content).not.toMatch(/(?:sk|rk)_(?:live|test)_[A-Za-z0-9]+|whsec_[A-Za-z0-9]+/i);
+
+      // Legacy public anon JWTs are tolerated; every other JWT role (or malformed JWT)
+      // is private material and must never be committed to the Lovable client environment.
+      const jwtTokens = [...content.matchAll(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)];
+      for (const match of jwtTokens) {
+        let payload: { role?: unknown };
+        try {
+          payload = JSON.parse(Buffer.from(match[0].split(".")[1]!, "base64url").toString("utf-8"));
+        } catch {
+          throw new Error("Malformed JWT-like token is forbidden in .env");
+        }
+        expect(payload.role, "Only a public anon JWT may appear in .env").toBe("anon");
+      }
+
+      // Lovable Cloud can inject SUPABASE_URL or its VITE_ equivalent.
+      // Accept only the known Supabase project host or a real lovable.cloud subdomain.
+      for (const key of ["VITE_SUPABASE_URL", "SUPABASE_URL"]) {
+        const urlLine = content.split("\n").find((line) => line.startsWith(`${key}=`));
+        if (!urlLine) continue;
+        const raw = urlLine
+          .slice(key.length + 1)
+          .trim()
+          .replace(/^["']|["']$/g, "");
+        const parsed = new URL(raw);
+        const hostname = parsed.hostname.toLowerCase();
+        const allowedHost =
+          hostname === "pwftbssvdbjoblmhdeax.supabase.co" ||
+          (/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+lovable\.cloud$/.test(hostname) &&
+            hostname !== "lovable.cloud");
+        expect(parsed.protocol, `${key} must use HTTPS`).toBe("https:");
+        expect(
+          parsed.username || parsed.password,
+          `${key} must not contain credentials`,
+        ).toBeFalsy();
+        expect(parsed.port, `${key} must not use a custom port`).toBe("");
+        expect(parsed.pathname, `${key} must point to the service origin`).toBe("/");
+        expect(parsed.search || parsed.hash, `${key} must not contain query/hash data`).toBeFalsy();
+        expect(allowedHost, `${key} must use the configured Supabase or Lovable Cloud host`).toBe(
+          true,
+        );
       }
     }
   });
@@ -185,7 +216,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const match of tableMatches) {
         const tableName = match[1];
         const rlsRegex = new RegExp(
-          `ALTER\\s+TABLE\\s+(?:public\\.)?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
+          `ALTER\\s+TABLE\\s+(?:public[.])?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
           "i",
         );
         expect(
