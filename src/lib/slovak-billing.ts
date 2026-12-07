@@ -99,7 +99,6 @@ export type PlanConfig = {
 
 export const AUDIT_PASS_PRICE = 99;
 export const AUDIT_PASS_CHECKOUT_URL = "https://buy.stripe.com/00w5kE2y3eul8dWaaW6Vq02";
-export const PRO_DIRECT_CHECKOUT_URL = "https://buy.stripe.com/3cI7sM0pV1Hz2TC4QC6Vq01";
 
 export const PLANS: Record<PlanId, PlanConfig> = {
   free: {
