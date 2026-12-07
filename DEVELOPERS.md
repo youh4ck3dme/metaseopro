@@ -3,7 +3,7 @@
 > **Architektonická, technická a devops špecifikácia projektu SEO4WEB**  
 > **Oficiálna produkčná URL:** [https://seo.vorkei.com](https://seo.vorkei.com)  
 > **Vercel Project:** `somnajviac/seo4web` (`prj_kVQc2x778RdIuSjq3bqlqAhFyH0a`)  
-> **Git Repository:** `https://github.com/erikbabcan-commits/metaseopro`  
+> **Git Repository:** `https://github.com/youh4ck3dme/metaseopro`  
 > **Git Vetvy:** `stripe-sandbox` (aktívny vývoj a staging) a `main` (stabilná produkcia)
 
 ---
