@@ -48,3 +48,9 @@ jobs:
 
       - name: Production build
         run: bun run build
+
+      - name: Verify diff and working tree
+        run: |
+          git diff --check
+          git status --short
+          test -z "$(git status --porcelain)"
