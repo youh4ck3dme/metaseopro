@@ -358,6 +358,7 @@ describe("checkout identity and configuration boundaries", () => {
   it.each([
     ["currency", { currency: "usd" }],
     ["amount", { unit_amount: 9999 }],
+    ["retired Pro amount", { unit_amount: 2900 }],
     ["mode", { livemode: false }],
     ["tax behavior", { tax_behavior: "exclusive" }],
     ["inactive", { active: false }],
@@ -372,6 +373,22 @@ describe("checkout identity and configuration boundaries", () => {
     const f = fixture();
     f.retrievePrice.mockResolvedValue(price("price_pro", true, changes as Partial<Stripe.Price>));
     await expect(startCheckout(input, OWNER, f.deps)).rejects.toMatchObject({
+      code: "PRICE_MISMATCH",
+    });
+    expect(f.store.loadCustomer).not.toHaveBeenCalled();
+    expect(f.createSession).not.toHaveBeenCalled();
+  });
+
+  it("rejects the retired annual Agency price for new checkouts", async () => {
+    const f = fixture();
+    f.env.STRIPE_PRICE_AGENCY_MONTHLY = "price_agency";
+    f.retrievePrice.mockResolvedValue(
+      price("price_agency", true, {
+        unit_amount: 29000,
+        recurring: { interval: "year", interval_count: 1, usage_type: "licensed" },
+      }),
+    );
+    await expect(startCheckout({ ...input, plan: "agency" }, OWNER, f.deps)).rejects.toMatchObject({
       code: "PRICE_MISMATCH",
     });
     expect(f.store.loadCustomer).not.toHaveBeenCalled();
