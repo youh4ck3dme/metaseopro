@@ -36,6 +36,13 @@
       "when": 1796613563862,
       "tag": "0004_has_agency_plan_self_only",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796619600000,
+      "tag": "0005_revoke_service_role_agency_plan",
+      "breakpoints": true
     }
   ]
 }
