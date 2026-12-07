@@ -138,7 +138,10 @@ export function PaywallModal({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Pro <span className="text-[10px] opacity-75">({PLANS.pro.priceMonthly} € / mes.)</span>
+            Pro{" "}
+            <span className="text-[10px] opacity-75">
+              ({PLANS.pro.priceMonthly} € / mes.)
+            </span>
           </button>
           <button
             type="button"
@@ -149,7 +152,10 @@ export function PaywallModal({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            Agency <span className="text-[10px] opacity-75">({PLANS.agency.priceMonthly} € / mes.)</span>
+            Agency{" "}
+            <span className="text-[10px] opacity-75">
+              ({PLANS.agency.priceMonthly} € / mes.)
+            </span>
           </button>
           <button
             type="button"
