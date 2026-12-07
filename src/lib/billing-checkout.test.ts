@@ -382,12 +382,10 @@ describe("checkout identity and configuration boundaries", () => {
   it("rejects the retired annual Agency price for new checkouts", async () => {
     const f = fixture();
     f.env.STRIPE_PRICE_AGENCY_MONTHLY = "price_agency";
-    f.retrievePrice.mockResolvedValue(
-      price("price_agency", true, {
-        unit_amount: 29000,
-        recurring: { interval: "year", interval_count: 1, usage_type: "licensed" },
-      }),
-    );
+    const annualAgencyPrice = price("price_agency", true);
+    annualAgencyPrice.unit_amount = 29000;
+    annualAgencyPrice.recurring!.interval = "year";
+    f.retrievePrice.mockResolvedValue(annualAgencyPrice);
     await expect(startCheckout({ ...input, plan: "agency" }, OWNER, f.deps)).rejects.toMatchObject({
       code: "PRICE_MISMATCH",
     });
