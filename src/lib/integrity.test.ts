@@ -55,7 +55,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const key of keys) {
         expect(
           ALLOWED_ENV_KEYS,
-          `.env may contain only public VITE_SUPABASE_* keys, found: ${key}`,
+          `.env contains a non-allowlisted key: ${key}`,
         ).toContain(key);
       }
       for (const pattern of FORBIDDEN_PATTERNS) {
