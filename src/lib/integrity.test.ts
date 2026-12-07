@@ -68,7 +68,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
 
       // Legacy public anon JWTs are tolerated; every other JWT role (or malformed JWT)
       // is private material and must never be committed to the Lovable client environment.
-      const jwtTokens = [...content.matchAll(/eyJ[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+/g)];
+      const jwtTokens = [...content.matchAll(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g)];
       for (const match of jwtTokens) {
         let payload: { role?: unknown };
         try {
@@ -84,14 +84,14 @@ describe("Architectural & Codebase Integrity Suite", () => {
       // Lovable Cloud can inject SUPABASE_URL or its VITE_ equivalent.
       // Accept only the known Supabase project host or a real lovable.cloud subdomain.
       for (const key of ["VITE_SUPABASE_URL", "SUPABASE_URL"]) {
-        const urlLine = content.split("\\n").find((line) => line.startsWith(`${key}=`));
+        const urlLine = content.split("\n").find((line) => line.startsWith(`${key}=`));
         if (!urlLine) continue;
         const raw = urlLine.slice(key.length + 1).replace(/^[\"']|[\"']$/g, "");
         const parsed = new URL(raw);
         const hostname = parsed.hostname.toLowerCase();
         const allowedHost =
           hostname === "pwftbssvdbjoblmhdeax.supabase.co" ||
-          (/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+lovable\\.cloud$/.test(hostname) &&
+          (/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+lovable\.cloud$/.test(hostname) &&
             hostname !== "lovable.cloud");
         expect(parsed.protocol, `${key} must use HTTPS`).toBe("https:");
         expect(parsed.username || parsed.password, `${key} must not contain credentials`).toBeFalsy();
@@ -213,7 +213,7 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const match of tableMatches) {
         const tableName = match[1];
         const rlsRegex = new RegExp(
-          `ALTER\\s+TABLE\\s+(?:public\\.)?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
+          `ALTER\\s+TABLE\\s+(?:public\.)?${tableName}\\s+ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY`,
           "i",
         );
         expect(
