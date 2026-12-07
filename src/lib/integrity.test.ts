@@ -81,7 +81,10 @@ describe("Architectural & Codebase Integrity Suite", () => {
       for (const key of ["VITE_SUPABASE_URL", "SUPABASE_URL"]) {
         const urlLine = content.split("\n").find((line) => line.startsWith(`${key}=`));
         if (!urlLine) continue;
-        const raw = urlLine.slice(key.length + 1).trim().replace(/^["']|["']$/g, "");
+        const raw = urlLine
+          .slice(key.length + 1)
+          .trim()
+          .replace(/^["']|["']$/g, "");
         const parsed = new URL(raw);
         const hostname = parsed.hostname.toLowerCase();
         const allowedHost =
@@ -96,10 +99,9 @@ describe("Architectural & Codebase Integrity Suite", () => {
         expect(parsed.port, `${key} must not use a custom port`).toBe("");
         expect(parsed.pathname, `${key} must point to the service origin`).toBe("/");
         expect(parsed.search || parsed.hash, `${key} must not contain query/hash data`).toBeFalsy();
-        expect(
-          allowedHost,
-          `${key} must use the configured Supabase or Lovable Cloud host`,
-        ).toBe(true);
+        expect(allowedHost, `${key} must use the configured Supabase or Lovable Cloud host`).toBe(
+          true,
+        );
       }
     }
   });
